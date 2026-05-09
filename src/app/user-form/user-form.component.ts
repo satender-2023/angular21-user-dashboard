@@ -13,7 +13,7 @@ import { UserService } from '../services/user.service';
 })
 export class UserFormComponent {
 
-  @Input() closeModal!: () => void;
+@Input() closeModal!: () => void;
 
 
   form!: FormGroup;

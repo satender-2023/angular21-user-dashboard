@@ -4,11 +4,12 @@ import { Observable } from 'rxjs';
 
 import { UserService } from '../services/user.service';
 import { RoleChartComponent } from './role-chart.component';
+import { UserFormComponent } from '../user-form/user-form.component';
 
 @Component({
   selector: 'app-user-dashboard',
   standalone: true,
-  imports: [CommonModule, RoleChartComponent],
+  imports: [CommonModule, RoleChartComponent, UserFormComponent],
   templateUrl: './user-dashboard.component.html',
   styleUrls: ['./user-dashboard.component.scss']
 })
@@ -26,14 +27,9 @@ export class UserDashboardComponent {
 
   }
 
-  async openModal() {
-
-    this.isModalOpen = true;
-
-    const component = await import('../user-form/user-form.component');
-
-    this.UserFormComponent = component.UserFormComponent;
-  }
+ openModal() {
+  this.isModalOpen = true;
+}
 
   closeModal = () => {
     this.isModalOpen = false;

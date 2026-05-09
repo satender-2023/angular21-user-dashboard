@@ -90,22 +90,11 @@
 
   </div>
 
-  @if(isModalOpen && UserFormComponent) {
-
+ @if(isModalOpen) {
   <div class="modal-overlay">
-
     <div class="modal-container">
-
-      <ng-container
-        *ngComponentOutlet="UserFormComponent;
-        inputs: { closeModal: closeModal }">
-
-      </ng-container>
-
+<app-user-form [closeModal]="closeModal"></app-user-form>
     </div>
-
   </div>
-
-  }
-
+}
 </div>
