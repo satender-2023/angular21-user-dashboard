@@ -1,0 +1,111 @@
+<div class="dashboard-wrapper">
+
+  <div class="top-section">
+
+    <h1 class="page-title">
+      User Dashboard
+    </h1>
+
+    <button
+      class="add-user-btn"
+      (click)="openModal()">
+
+      + Add User
+
+    </button>
+
+  </div>
+
+  <div class="content-grid">
+
+    <div class="table-card">
+
+      <div class="card-title">
+        Users List
+      </div>
+
+      <div class="table-wrapper">
+
+        <table>
+
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Role</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            @for(user of (users$ | async); track user.id) {
+
+            <tr>
+
+              <td>{{ user.name }}</td>
+
+              <td>{{ user.email }}</td>
+
+              <td>
+
+                <span
+                  class="role-badge"
+                  [ngClass]="{
+                    'admin': user.role === 'Admin',
+                    'editor': user.role === 'Editor',
+                    'viewer': user.role === 'Viewer'
+                  }">
+
+                  {{ user.role }}
+
+                </span>
+
+              </td>
+
+            </tr>
+
+            }
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+
+    <div class="chart-card">
+
+      <div class="card-title">
+        Role Distribution
+      </div>
+
+      <div class="chart-container">
+
+        <app-role-chart />
+
+      </div>
+
+    </div>
+
+  </div>
+
+  @if(isModalOpen && UserFormComponent) {
+
+  <div class="modal-overlay">
+
+    <div class="modal-container">
+
+      <ng-container
+        *ngComponentOutlet="UserFormComponent;
+        inputs: { closeModal: closeModal }">
+
+      </ng-container>
+
+    </div>
+
+  </div>
+
+  }
+
+</div>

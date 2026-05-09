@@ -1,0 +1,121 @@
+<div class="form-header">
+
+  <div>
+    <h2>Add New User</h2>
+    <p>Create a new dashboard user</p>
+  </div>
+
+  <button
+    type="button"
+    class="close-btn"
+    (click)="closeModal()">
+
+    ✕
+
+  </button>
+
+</div>
+
+<form
+  [formGroup]="form"
+  (ngSubmit)="submit()">
+
+  <div class="form-group">
+
+    <label>Name</label>
+
+    <input
+      type="text"
+      placeholder="Enter full name"
+      formControlName="name"
+    />
+
+    @if(form.get('name')?.touched &&
+        form.get('name')?.invalid) {
+
+      <small>
+        Name is required
+      </small>
+
+    }
+
+  </div>
+
+  <div class="form-group">
+
+    <label>Email</label>
+
+    <input
+      type="email"
+      placeholder="Enter email address"
+      formControlName="email"
+    />
+
+    @if(form.get('email')?.touched &&
+        form.get('email')?.invalid) {
+
+      <small>
+        Valid email is required
+      </small>
+
+    }
+
+  </div>
+
+  <div class="form-group">
+
+    <label>Role</label>
+
+    <select formControlName="role">
+
+      <option value="">
+        Select Role
+      </option>
+
+      <option value="Admin">
+        Admin
+      </option>
+
+      <option value="Editor">
+        Editor
+      </option>
+
+      <option value="Viewer">
+        Viewer
+      </option>
+
+    </select>
+
+    @if(form.get('role')?.touched &&
+        form.get('role')?.invalid) {
+
+      <small>
+        Role is required
+      </small>
+
+    }
+
+  </div>
+
+  <div class="button-section">
+
+    <button
+      type="button"
+      class="cancel-btn"
+      (click)="closeModal()">
+
+      Cancel
+
+    </button>
+
+    <button
+      type="submit"
+      class="submit-btn">
+
+      Add User
+
+    </button>
+
+  </div>
+
+</form>

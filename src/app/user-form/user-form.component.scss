@@ -1,0 +1,119 @@
+:host {
+  display: block;
+}
+
+.form-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 28px;
+}
+
+h2 {
+  margin: 0;
+  font-size: 28px;
+  color: #1c4980;
+  font-weight: 700;
+}
+
+p {
+  margin-top: 6px;
+  color: #777;
+  font-size: 14px;
+}
+
+.close-btn {
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background: #f3f5f7;
+  cursor: pointer;
+  font-size: 16px;
+  transition: 0.2s ease;
+}
+
+.close-btn:hover {
+  background: #e2e6ea;
+  transform: rotate(90deg);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 22px;
+}
+
+label {
+  margin-bottom: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #383838;
+}
+
+input,
+select {
+  height: 48px;
+  border: 1px solid #dcdcdc;
+  border-radius: 12px;
+  padding: 0 16px;
+  font-size: 14px;
+  transition: 0.2s ease;
+  outline: none;
+  background: white;
+}
+
+input:focus,
+select:focus {
+  border-color: #1c4980;
+  box-shadow: 0 0 0 4px rgba(28, 73, 128, 0.1);
+}
+
+small {
+  margin-top: 8px;
+  color: #dc3545;
+  font-size: 12px;
+}
+
+.button-section {
+  display: flex;
+  justify-content: flex-end;
+  gap: 14px;
+  margin-top: 32px;
+}
+
+.cancel-btn,
+.submit-btn {
+  height: 48px;
+  padding: 0 24px;
+  border-radius: 12px;
+  border: none;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.cancel-btn {
+  background: #f1f3f5;
+  color: #383838;
+}
+
+.cancel-btn:hover {
+  background: #e4e7ea;
+}
+
+.submit-btn {
+  background: #1c4980;
+  color: white;
+  box-shadow: 0 4px 14px rgba(28, 73, 128, 0.25);
+}
+
+.submit-btn:hover {
+  background: #163b68;
+  transform: translateY(-2px);
+}
+
+.submit-btn:active {
+  transform: scale(0.98);
+}
